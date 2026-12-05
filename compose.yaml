@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    container_name: student-management-app
+    ports:
+      - "${APP_PORT:-5000}:5000"
+    environment:
+      DATABASE_PATH: /data/students.db
+      SECRET_KEY: ${SECRET_KEY:-local-development-key}
+    volumes:
+      - student_data:/data
+    networks:
+      - student_network
+    restart: unless-stopped
+
+volumes:
+  student_data:
+    external: true
+    name: ${TF_VOLUME_NAME:-student-management-data}
+
+networks:
+  student_network:
+    external: true
+    name: ${TF_NETWORK_NAME:-student-management-network}

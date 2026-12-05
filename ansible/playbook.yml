@@ -1,0 +1,30 @@
+---
+- name: Configure Student Management deployment environment
+  hosts: local
+  gather_facts: false
+  vars:
+    project_root: "{{ playbook_dir }}/.."
+  tasks:
+    - name: Ensure deployment configuration directory exists
+      ansible.builtin.file:
+        path: "{{ project_root }}/deployment-config"
+        state: directory
+        mode: "0755"
+
+    - name: Create application environment configuration
+      ansible.builtin.copy:
+        dest: "{{ project_root }}/.env"
+        content: |
+          APP_PORT=5000
+          TF_VOLUME_NAME=student-management-data
+          TF_NETWORK_NAME=student-management-network
+          SECRET_KEY=local-development-key-change-for-real-use
+        mode: "0600"
+
+    - name: Create deployment instructions file
+      ansible.builtin.copy:
+        dest: "{{ project_root }}/deployment-config/README.txt"
+        content: |
+          Student Management System deployment configuration.
+          Docker Compose reads environment values from the project .env file.
+        mode: "0644"

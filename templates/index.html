@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;margin:0}
+    main{max-width:950px;margin:40px auto;padding:20px}
+    h1{margin-bottom:6px}.muted{color:#64748b}
+    .panel{background:white;padding:22px;border-radius:12px;margin:20px 0;box-shadow:0 2px 12px #17203312}
+    input{padding:11px;border:1px solid #cbd5e1;border-radius:7px;margin:5px 4px 5px 0}
+    button{padding:10px 14px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
+    button.danger{background:#dc2626}table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}
+    .message{padding:10px;border-radius:7px;background:#dcfce7;margin:8px 0}
+    .error{background:#fee2e2}.actions form{display:inline-block}
+    @media(max-width:650px){input{width:95%}table{font-size:13px}.panel{overflow-x:auto}}
+  </style>
+</head>
+<body><main>
+  <h1>Student Management System</h1>
+  <p class="muted">Add, view, update and delete student records.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="message {{ 'error' if category == 'error' else '' }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  <section class="panel">
+    <h2>Add a student</h2>
+    <form action="{{ url_for('add_student') }}" method="post">
+      <input name="name" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="course" placeholder="Course" required>
+      <button type="submit">Add student</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>All students</h2>
+    {% if students %}
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for student in students %}
+        <tr>
+          <td>{{ student.id }}</td><td>{{ student.name }}</td><td>{{ student.email }}</td><td>{{ student.course }}</td>
+          <td class="actions">
+            <form action="{{ url_for('update_student', student_id=student.id) }}" method="post">
+              <input name="name" value="{{ student.name }}" aria-label="Updated name" required>
+              <input name="email" type="email" value="{{ student.email }}" aria-label="Updated email" required>
+              <input name="course" value="{{ student.course }}" aria-label="Updated course" required>
+              <button type="submit">Update</button>
+            </form>
+            <form action="{{ url_for('delete_student', student_id=student.id) }}" method="post"
+                  onsubmit="return confirm('Delete this student?')">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p>No students yet. Add your first student above.</p>{% endif %}
+  </section>
+</main></body></html>
