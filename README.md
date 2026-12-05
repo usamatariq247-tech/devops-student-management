@@ -180,3 +180,6 @@ Type `yes` to confirm. This deletes the Docker network and volume created by Ter
 - Ansible is easiest to run in Ubuntu/WSL or Linux. Docker Desktop can provide the Docker Engine used by Terraform and Compose.
 - Do not submit screenshots alone: submit all editable source/configuration files as required by the assignment.
 - Never commit passwords or real secrets to GitHub.
+
+
+Prepare By Usama Bin Tariq for DevOps BSE 7B BUKC
