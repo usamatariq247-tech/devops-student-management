@@ -45,7 +45,7 @@ def add_student():
                 (name, email, course)
             )
             conn.commit()
-        flash("Student added successfully.", "success")
+        flash(f"Student {name}added successfully.", "success")
     except sqlite3.IntegrityError:
         flash("That email address is already registered.", "error")
     return redirect(url_for("index"))
@@ -65,7 +65,7 @@ def update_student(student_id):
                 (name, email, course, student_id)
             )
             conn.commit()
-        flash("Student updated." if cursor.rowcount else "Student not found.", "success")
+        flash(f"Student {name}updated." if cursor.rowcount else "Student not found.", "success")
     except sqlite3.IntegrityError:
         flash("That email address is already registered.", "error")
     return redirect(url_for("index"))
