@@ -1,14 +1,25 @@
+
 name: Student Management CI
 
 on:
   push:
-    branches: [main, development, "feature/**"]
+    branches:
+      - main
+      - development
+      - "feature/**"
+
   pull_request:
-    branches: [main, development]
+    branches:
+      - main
+      - development
 
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -21,10 +32,16 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
+
+      - name: Check application file
+        run: |
+          pwd
+          ls -la
+          python -c "import app; print('Application imported successfully')"
 
       - name: Run automated tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Build Docker image
         run: docker build -t student-management-system:ci .
